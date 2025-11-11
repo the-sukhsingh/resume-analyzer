@@ -2,18 +2,18 @@
 
 A modern ASP.NET Core MVC application that analyzes resumes against job descriptions using Google's Gemini AI with **real-time streaming responses** and beautiful markdown rendering.
 
-## ? Features
+## Features
 
-- ?? **PDF Resume Upload**: Upload resume in PDF format with drag & drop support
-- ?? **Text Extraction**: Automatically extracts text from PDF files using PdfPig
-- ?? **AI-Powered Analysis**: Uses Google Gemini AI to analyze resume match
-- ? **Real-Time Streaming**: Watch the AI analysis appear in real-time as it's generated
-- ?? **Detailed Feedback**: Get match scores, strengths, gaps, and recommendations
-- ?? **Modern UI**: Beautiful, responsive interface with smooth animations
-- ?? **Markdown Support**: Analysis results rendered in rich markdown format
-- ?? **Loading States**: Visual feedback with spinner and typing indicator
+- **PDF Resume Upload**: Upload resume in PDF format with drag & drop support
+- **Text Extraction**: Automatically extracts text from PDF files using PdfPig
+- **AI-Powered Analysis**: Uses Google Gemini AI to analyze resume match
+- **Real-Time Streaming**: Watch the AI analysis appear in real-time as it's generated
+- **Detailed Feedback**: Get match scores, strengths, gaps, and recommendations
+- **Modern UI**: Beautiful, responsive interface with smooth animations
+- **Markdown Support**: Analysis results rendered in rich markdown format
+- **Loading States**: Visual feedback with spinner and typing indicator
 
-## ?? Key Features Highlight
+## Key Features Highlight
 
 ### Real-Time Streaming
 The AI analysis streams in real-time, providing instant feedback as the model generates insights. No more waiting for the entire response!
@@ -32,12 +32,12 @@ All analysis results are displayed in beautifully formatted markdown with:
 - Bullet points and numbered lists
 - Code blocks (if applicable)
 
-## ?? Prerequisites
+## Prerequisites
 
 - .NET 8 SDK
 - Google Gemini API Key ([Get one here](https://ai.google.dev/))
 
-## ?? Setup Instructions
+## Setup Instructions
 
 ### 1. Get Your Gemini API Key
 
@@ -62,8 +62,7 @@ Open `appsettings.json` and replace `YOUR_GEMINI_API_KEY_HERE` with your actual 
   "GeminiApiKey": "your-actual-api-key-here"
 }
 ```
-
-?? **Security Note**: Never commit your API key to version control. Consider using User Secrets for development:
+ **Security Note**: Never commit your API key to version control. Consider using User Secrets for development:
 
 ```bash
 dotnet user-secrets init
@@ -78,7 +77,7 @@ dotnet run
 
 The application will start at `http://localhost:5260` (or similar).
 
-## ?? How to Use
+## How to Use
 
 1. **Upload Resume**: 
    - Click on the upload area or drag & drop your PDF resume
@@ -100,7 +99,7 @@ The application will start at `http://localhost:5260` (or similar).
    - **Recommendations** for improvement
    - **Overall Assessment**
 
-## ??? Technologies Used
+##  Technologies Used
 
 - **ASP.NET Core 8.0**: Web framework
 - **UglyToad.PdfPig**: PDF text extraction
@@ -111,25 +110,19 @@ The application will start at `http://localhost:5260` (or similar).
 - **Bootstrap 5**: Base styling
 - **Custom CSS**: Modern gradient design with animations
 
-## ?? Project Structure
+## Project Structure
 
 ```
 Resume/
-??? Controllers/
-?   ??? HomeController.cs          # Upload & streaming endpoints
-??? Models/
-?   ??? ErrorViewModel.cs          # Error model
-?   ??? ResumeAnalysisViewModel.cs # View model for resume analysis
-??? Services/
-?   ??? ResumeAnalyzerService.cs   # PDF extraction & AI analysis with streaming
-??? Views/
-?   ??? Home/
-?       ??? Index.cshtml            # Modern UI with streaming support
-??? Program.cs                      # Application entry point with session support
-??? appsettings.json               # Configuration including API key
+ Controllers/    HomeController.cs          # Upload & streaming endpoints
+ Models/    ErrorViewModel.cs          # Error model    ResumeAnalysisViewModel.cs # View model for resume analysis
+ Services/    ResumeAnalyzerService.cs   # PDF extraction & AI analysis with streaming
+ Views/    Home/        Index.cshtml            # Modern UI with streaming support
+ Program.cs                      # Application entry point with session support
+ appsettings.json               # Configuration including API key
 ```
 
-## ?? UI Features
+## UI Features
 
 ### Visual Design
 - **Purple gradient background** for modern look
@@ -145,13 +138,13 @@ Resume/
 - **Auto-scrolling** results as they stream
 - **Smooth transitions** between states
 
-## ?? Technical Implementation
+## Technical Implementation
 
 ### Streaming Architecture
 ```
-Client ? Upload PDF ? Server Extracts Text ? 
-Server Stores in Session ? Client Opens EventSource ? 
-Server Streams Gemini Response ? Client Renders Markdown
+Client Upload PDF Server Extracts Text 
+Server Stores in Session Client Opens EventSource 
+Server Streams Gemini Response Client Renders Markdown
 ```
 
 ### Key Features
@@ -161,7 +154,7 @@ Server Streams Gemini Response ? Client Renders Markdown
 - **IAsyncEnumerable** for efficient streaming
 - **Error handling** at every layer
 
-## ?? Troubleshooting
+## Troubleshooting
 
 ### PDF Text Extraction Issues
 - Ensure the PDF contains selectable text (not scanned images)
@@ -187,7 +180,7 @@ dotnet clean
 dotnet build
 ```
 
-## ?? Future Enhancements
+## Future Enhancements
 
 - [ ] Support for multiple file formats (DOCX, TXT)
 - [ ] Resume scoring history and comparison
@@ -199,17 +192,17 @@ dotnet build
 - [ ] Industry-specific analysis
 - [ ] Save and track multiple job applications
 
-## ?? License
+## License
 
 This project is created for educational purposes.
 
-## ?? Support
+## Support
 
 For issues or questions, please check the application logs in the Output window or create an issue in the repository.
 
-## ?? Credits
+## Credits
 
-Built with ?? using:
+Built with using:
 - Google Gemini AI
 - ASP.NET Core
 - Modern web technologies
