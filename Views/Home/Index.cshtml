@@ -1,0 +1,629 @@
+﻿@model Resume.Models.ResumeAnalysisViewModel
+@{
+    ViewData["Title"] = "Resume Analyzer";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/marked/marked.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* === Core Brand Colors === */
+            --primary-color: #0ea5e9; /* Vibrant sky blue */
+            --primary-dark: #0369a1; /* Deep ocean blue */
+            --secondary-color: #14b8a6; /* Teal accent */
+            /* === State Colors === */
+            --success-color: #22c55e; /* Bright green */
+            --danger-color: #f43f5e; /* Coral red */
+            --warning-color: #facc15; /* Warm yellow */
+            /* === Backgrounds === */
+            --dark-bg: #0f172a; /* Deep navy background */
+            --light-bg: #f9fafb; /* Almost white neutral */
+            --card-bg: #ffffff; /* Clean white for cards */
+            /* === Text === */
+            --text-primary: #0f172a; /* Dark navy-gray */
+            --text-secondary: #475569; /* Muted cool gray */
+            /* === Borders & Neutrals === */
+            --border-color: #e5e7eb; /* Subtle gray border */
+        }
+
+
+        body {
+            background-color: white;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero-section {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: black;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero-section .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            font-weight: 300;
+            color: black;
+        }
+
+        .hero-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+
+        .card-header {
+            background-color: black;
+            color: white;
+            padding: 1.5rem 2rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--light-bg);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+            background: white;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .file-input-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            padding: 1.5rem;
+            background: var(--light-bg);
+            border: 2px dashed var(--border-color);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .file-input-label:hover {
+            border-color: var(--primary-color);
+            background: rgba(99, 102, 241, 0.05);
+            color: var(--primary-color);
+        }
+
+        .file-name {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--success-color);
+            font-weight: 500;
+        }
+
+        .btn-analyze {
+            width: 100%;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-analyze:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-analyze:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .result-container {
+            min-height: 400px;
+        }
+
+        .analysis-result {
+            background: var(--light-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+        }
+
+        .analysis-result h1, .analysis-result h2, .analysis-result h3 {
+            color: var(--primary-color);
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .analysis-result strong {
+            color: var(--primary-dark);
+        }
+
+        .analysis-result ul, .analysis-result ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .analysis-result li {
+            margin-bottom: 0.5rem;
+        }
+
+        .analysis-result code {
+            background: rgba(99, 102, 241, 0.1);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state i {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            animation: slideInRight 0.5s ease-out;
+        }
+
+        .alert-danger {
+            background: #fee;
+            border-left: 4px solid var(--danger-color);
+            color: #c00;
+        }
+
+        .extracted-text-card {
+            max-height: 300px;
+            overflow-y: auto;
+            background: var(--light-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .extracted-text-card pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-family: 'Courier New', monospace;
+        }
+
+        .info-box {
+            color: black;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .info-box h5 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .info-box ol {
+            margin-left: 1.2rem;
+            line-height: 2;
+        }
+
+        .info-box .note {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            border-left: 4px solid white;
+        }
+
+        #analysisResult {
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+
+
+        .extracted-text-section {
+            display: none;
+            margin-top: 2rem;
+        }
+
+        .extracted-text-section.show {
+            display: block;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @@keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @@keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @@keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @@keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @@keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+
+        @@media (max-width: 1024px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+            
+            .main-container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="hero-section">
+            <h1>AI Resume Analyzer</h1>
+            <p class="subtitle">Get instant AI-powered insights on your resume's match with any job description</p>
+        </div>
+
+        <div id="errorAlert" class="alert alert-danger" style="display: none;">
+            <i class="fas fa-exclamation-circle"></i>
+            <div id="errorMessage"></div>
+        </div>
+
+        <div class="content-wrapper">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-upload"></i>
+                    Upload & Analyze
+                </div>
+                <div class="card-body">
+                    <form id="analyzeForm" method="post" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-file-pdf"></i> Upload Resume (PDF)
+                            </label>
+                            <div class="file-input-wrapper">
+                                <input type="file" id="resumeFile" name="resumeFile" accept=".pdf" required>
+                                <label for="resumeFile" class="file-input-label">
+                                    <i class="fas fa-cloud-upload-alt" style="font-size: 2rem;"></i>
+                                    <div>
+                                        <div><strong>Click to upload</strong> or drag and drop</div>
+                                        <div style="font-size: 0.85rem; margin-top: 0.3rem;">PDF files only</div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div id="fileName" class="file-name"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jobDescription" class="form-label">
+                                <i class="fas fa-briefcase"></i> Job Description
+                            </label>
+                            <textarea class="form-control" id="jobDescription" name="jobDescription" rows="10" 
+                                      placeholder="Paste the complete job description here, including requirements, responsibilities, and qualifications..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-analyze" id="analyzeBtn">
+                            <i class="fas fa-magic"></i>
+                            <span id="btnText">Analyze Resume</span>
+                            <span id="btnSpinner" class="spinner" style="display: none;"></span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-line"></i>
+                    Analysis Results
+                </div>
+                <div class="card-body result-container">
+                    <div id="analysisResult">
+                        <div class="empty-state">
+                            <i class="fas fa-brain"></i>
+                            <h3>Ready to Analyze</h3>
+                            <p>Upload your resume and provide a job description to get started</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="extracted-text-section" id="extractedTextSection">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-file-alt"></i>
+                    Extracted Resume Text
+                </div>
+                <div class="card-body">
+                    <div class="extracted-text-card">
+                        <pre id="extractedTextContent"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box" style="margin-top: 2rem;">
+            <h5>
+                <i class="fas fa-info-circle"></i>
+                How It Works
+            </h5>
+            <ol>
+                <li><strong>Upload</strong> your resume in PDF format</li>
+                <li><strong>Paste</strong> the complete job description</li>
+                <li><strong>Click</strong> "Analyze Resume" and watch the AI work in real-time</li>
+                <li><strong>Review</strong> the detailed analysis, match score, and recommendations</li>
+            </ol>
+            <div class="note">
+                <strong><i class="fas fa-shield-alt"></i> Privacy:</strong> Your resume is processed securely and not stored permanently.
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        // File input handling
+        document.getElementById('resumeFile').addEventListener('change', function(e) {
+            const fileName = e.target.files[0]?.name;
+            const fileNameDiv = document.getElementById('fileName');
+            if (fileName) {
+                fileNameDiv.innerHTML = `<i class="fas fa-check-circle"></i> ${fileName}`;
+            }
+        });
+
+        // Form submission with streaming
+        document.getElementById('analyzeForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('analyzeBtn');
+            const btnText = document.getElementById('btnText');
+            const btnSpinner = document.getElementById('btnSpinner');
+            const resultDiv = document.getElementById('analysisResult');
+            const errorAlert = document.getElementById('errorAlert');
+            const errorMessage = document.getElementById('errorMessage');
+            const extractedTextSection = document.getElementById('extractedTextSection');
+            const extractedTextContent = document.getElementById('extractedTextContent');
+            
+            // Hide error alert
+            errorAlert.style.display = 'none';
+            
+            // Disable button and show spinner
+            btn.disabled = true;
+            btnText.textContent = 'Uploading...';
+            btnSpinner.style.display = 'inline-block';
+            
+            // First, upload the file
+            const formData = new FormData(this);
+            
+            try {
+                const uploadResponse = await fetch('/Home/AnalyzeResume', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!uploadResponse.ok) {
+                    throw new Error('Upload failed');
+                }
+                
+                const result = await uploadResponse.json();
+                
+                if (!result.success) {
+                    throw new Error(result.error || 'Upload failed');
+                }
+                
+                // Show extracted text
+                if (result.extractedText) {
+                    extractedTextContent.textContent = result.extractedText;
+                    extractedTextSection.classList.add('show');
+                }
+                
+                // Update button text
+                btnText.textContent = 'Analyzing...';
+                
+                // Clear previous results
+                resultDiv.innerHTML = '<div class="analysis-result" id="streamingContent"></div>';
+                const streamingContent = document.getElementById('streamingContent');
+                
+                // Start streaming
+                const eventSource = new EventSource('/Home/AnalyzeResumeStream');
+                let fullText = '';
+                
+                eventSource.onmessage = function(event) {
+                    const data = JSON.parse(event.data);
+                    
+                    if (data.error) {
+                        streamingContent.innerHTML = `<div class="alert alert-danger"><i class="fas fa-exclamation-circle"></i> ${data.error}</div>`;
+                        eventSource.close();
+                        resetButton();
+                        return;
+                    }
+                    
+                    if (data.done) {
+                        eventSource.close();
+                        resetButton();
+                        return;
+                    }
+                    
+                    if (data.text) {
+                        fullText += data.text;
+                        // Convert markdown to HTML
+                        streamingContent.innerHTML = marked.parse(fullText);
+                        streamingContent.scrollTop = streamingContent.scrollHeight;
+                    }
+                };
+                
+                eventSource.onerror = function(error) {
+                    console.error('EventSource error:', error);
+                    eventSource.close();
+                    resetButton();
+                    streamingContent.innerHTML = '<div class="alert alert-danger"><i class="fas fa-exclamation-circle"></i> Connection error. Please try again.</div>';
+                };
+                
+            } catch (error) {
+                console.error('Error:', error);
+                errorMessage.innerHTML = `<strong>Error!</strong> ${error.message}`;
+                errorAlert.style.display = 'flex';
+                resetButton();
+            }
+            
+            function resetButton() {
+                btn.disabled = false;
+                btnText.textContent = 'Analyze Resume';
+                btnSpinner.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
